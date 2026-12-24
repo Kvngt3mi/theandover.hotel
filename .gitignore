@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+.env.*
+*.log
+# Never commit secrets. The Supabase "service_role" key and database password must stay out of this repository.
+supabase/.temp/
+supabase/.branches/

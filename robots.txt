@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /account.html
+
+Sitemap: https://www.andoverhotel-ng.com/sitemap.xml
