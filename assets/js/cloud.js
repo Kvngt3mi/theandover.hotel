@@ -44,9 +44,10 @@
 
   /* ---------- pull ---------- */
   function pageAll(table, cols, collection) {
+    var orderCol = table === 'kv' ? 'key' : 'created_at';   // kv has no created_at column
     var out = [], from = 0, size = 1000;
     function next() {
-      var q = sb.from(table).select(cols).order('created_at', { ascending: false }).range(from, from + size - 1);
+      var q = sb.from(table).select(cols).order(orderCol, { ascending: false }).range(from, from + size - 1);
       if (collection) q = q.eq('collection', collection);
       return q.then(function (r) {
         if (r.error) throw r.error; out = out.concat(r.data || []);
@@ -94,8 +95,10 @@
     L.write('guests', []); saveDirty();
   }
   function pullAll() {
-    return Promise.all(COLLECTIONS.map(pullCollection).concat([pullKV(), pullGuests()])).then(function (r) {
-      status = 'live'; var changed = r.some(Boolean); L.emit('*');
+    var guard = function (name) { return function (e) { warn('Could not load ' + name + ':', e && (e.message || e)); status = 'partial'; return false; }; };
+    var jobs = COLLECTIONS.map(function (c) { return pullCollection(c).catch(guard(c)); }).concat([pullKV().catch(guard('settings')), pullGuests().catch(guard('guests'))]);
+    return Promise.all(jobs).then(function (r) {
+      if (status !== 'partial') status = 'live'; var changed = r.some(Boolean); L.emit('*');
       return changed;
     });
   }
@@ -228,7 +231,7 @@
     status: function () { return status; },
     staff: function () { return isStaff() ? { user: profile.email, role: profile.role, name: profile.full_name || NAMES[profile.role] } : null; },
     staffSignIn: function (email, pw) {
-      return ready.then(function () { return sb.auth.signInWithPassword({ email: String(email).trim().toLowerCase(), password: pw }); }).then(function (r) {
+      return ready.then(function () { if (!sb) throw 'Cannot reach the database. Check your internet connection and that cdn.jsdelivr.net is not blocked, then reload the page.'; return sb.auth.signInWithPassword({ email: String(email).trim().toLowerCase(), password: pw }); }).then(function (r) {
         if (r.error) throw 'Incorrect email or password.';
         return afterAuthChange().then(function () {
           var s = Cloud.staff(); if (s) return s;

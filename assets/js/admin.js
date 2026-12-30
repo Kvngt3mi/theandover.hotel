@@ -16,7 +16,7 @@
     ['home', 'Home', ALL], ['analytics', 'Analytics', ALL], ['inbox', 'Inbox', ['manager', 'restaurant', 'reception']], ['manage', 'Manage', ALL],
     ['reservations', 'Reservations', ['manager', 'reception']], ['payments', 'Payments', ['manager', 'reception']], ['orders', 'Orders', ['manager', 'restaurant']],
     ['menu', 'Menu and restaurant page', ['manager', 'restaurant']], ['qr', 'Table and room codes', ['manager', 'restaurant']], ['gym', 'Gym membership', ['manager', 'reception', 'gym']], ['events', 'Events and conferences', ['manager', 'reception', 'events']],
-    ['spa', 'Spa and salon', ['manager', 'spa']], ['rooms', 'Rooms and rates', ['manager', 'reception']], ['amenities', 'Amenities', ['manager', 'reception']], ['info', 'Hotel information', ['manager', 'reception']], ['packages', 'Packages', ['manager']], ['reviews', 'Guest reviews', ['manager']], ['feedback', 'Guest feedback', ['manager', 'reception']], ['settings', 'Settings', ['manager']], ['log', 'Activity log', ['manager']]];
+    ['spa', 'Spa and salon', ['manager', 'spa']], ['rooms', 'Rooms and rates', ['manager', 'reception']], ['cars', 'Car hire', ['manager', 'reception']], ['amenities', 'Amenities', ['manager', 'reception']], ['info', 'Hotel information', ['manager', 'reception']], ['packages', 'Packages', ['manager']], ['reviews', 'Guest reviews', ['manager']], ['feedback', 'Guest feedback', ['manager', 'reception']], ['settings', 'Settings', ['manager']], ['log', 'Activity log', ['manager']]];
   var STAT_O = ['New', 'Accepted', 'Preparing', 'Ready', 'Served'];
   var rf = 'all', me = null, cur = null, sound = true, pk = null;
   var ago = function (iso) { var m = Math.floor((Date.now() - new Date(iso)) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min' : m < 1440 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : Math.floor(m / 1440) + ' d'; };
@@ -488,7 +488,7 @@
   document.addEventListener('change', function (e) { var t = e.target; if (t.dataset.price) S.patch('menu', t.dataset.price, { price: +t.value || 0 }); if (t.dataset.pk === 'discountMode') preview(); });
   document.addEventListener('submit', function (e) {
     var f = e.target, fd = function () { return Object.fromEntries(new FormData(f).entries()); };
-    if (f.id === 'lf' && window.AndoverCloud) { e.preventDefault(); var cd = fd(), ce = $('#lerr'); ce.textContent = 'Signing in...'; window.AndoverCloud.staffSignIn(cd.u, cd.p).then(function (s) { me = s; sessionStorage.setItem('andover.session', JSON.stringify(me)); ce.textContent = ''; start(); }, function (er) { ce.textContent = typeof er === 'string' ? er : 'Could not sign in. Check your connection and try again.'; }); return; }
+    if (f.id === 'lf' && window.AndoverCloud) { e.preventDefault(); var cd = fd(), ce = $('#lerr'); ce.textContent = 'Signing in...'; window.AndoverCloud.staffSignIn(cd.u, cd.p).then(function (s) { me = s; sessionStorage.setItem('andover.session', JSON.stringify(me)); ce.textContent = ''; start(); }, function (er) { ce.textContent = typeof er === 'string' ? er : 'Could not sign in: ' + ((er && er.message) || 'unknown error') + '. Check your connection and try again.'; }); return; }
     if (f.id === 'lf') { e.preventDefault(); var d = fd(), u = USERS[d.u.trim().toLowerCase()]; if (!u || u.pw !== d.p) { $('#lerr').textContent = 'Incorrect username or password.'; return; } me = { user: d.u.trim().toLowerCase(), role: u.role, name: u.name }; sessionStorage.setItem('andover.session', JSON.stringify(me)); start(); return; }
     e.preventDefault();
     if (f.id === 'qf') { var q = fd(), base = new URL('../restaurant.html', location.href).href, labels = range(q.tables, 'Table').concat(range(q.rooms, 'Room'), String(q.bars).split(',').map(function (s) { return s.trim(); }).filter(Boolean)); $('#qout').innerHTML = labels.map(function (l) { return '<div class="qrcell">' + qrOf(base + '?loc=' + encodeURIComponent(l), 150) + '<br><b>' + esc(l) + '</b><br>Scan to order</div>'; }).join(''); }
@@ -723,12 +723,15 @@
   /* ---------- editable content lists (rooms, amenities, event halls, gym equipment, hotel information, nearby places) ---------- */
   var CE = {};
   var CATS = [['dine', 'Dining'], ['well', 'Wellness'], ['go', 'Getting around'], ['biz', 'Events and business'], ['stay', 'Comfort and safety']];
-  var LINKS = [['', 'No link'], ['restaurant.html', 'Restaurant'], ['gym.html', 'Gym'], ['spa.html', 'Spa and salon'], ['events.html', 'Events'], ['rooms.html', 'Rooms'], ['contact.html', 'Contact']];
+  var LINKS = [['', 'No link'], ['restaurant.html', 'Restaurant'], ['gym.html', 'Gym'], ['spa.html', 'Spa and salon'], ['events.html', 'Events'], ['rooms.html', 'Rooms'], ['cars.html', 'Car hire'], ['contact.html', 'Contact']];
   var slug = function (t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item'; };
   var CES = {
     rooms: { title: 'Rooms and rates', note: 'These appear on the Rooms page and in the reservation form. Leave the rate empty to show "Rate on request". Room counts are for your reference.', add: 'Add a room category', label: 'name',
       get: function () { return S.all('rooms'); }, save: function (a) { S.replace('rooms', a); }, blank: function () { return { name: '', tag: 'Comfort', count: null, rate: null, sleeps: 2, bed: '', size: null, blurb: '', features: [], image: '' }; },
       fields: [['name', 'Name', 'text'], ['tag', 'Label (for example Most popular)', 'text'], ['count', 'Number of rooms', 'number'], ['rate', 'Rate per night (naira)', 'number'], ['sleeps', 'Sleeps', 'number'], ['bed', 'Bed', 'text'], ['size', 'Size (square metres)', 'number'], ['blurb', 'Short description', 'area'], ['features', 'Features (one per line)', 'lines'], ['image', 'Photo', 'image']] },
+    cars: { title: 'Car hire', note: 'These cars appear on the Car hire page. Guests enquire on WhatsApp with reception. The price line is optional: leave it empty and no price is shown. Untick "Available" to show a car as currently unavailable.', add: 'Add a car', label: 'name',
+      get: function () { return S.content('cars'); }, save: function (a) { S.saveContent('cars', a); }, blank: function () { return { name: '', type: 'Saloon', seats: 4, bags: 2, gearbox: 'Automatic', ac: true, available: true, rate: '', text: '', features: [], image: '' }; },
+      fields: [['name', 'Name', 'text'], ['type', 'Type (for example Saloon, SUV, Van)', 'text'], ['seats', 'Seats', 'number'], ['bags', 'Luggage (bags)', 'number'], ['gearbox', 'Gearbox', 'select', [['Automatic', 'Automatic'], ['Manual', 'Manual']]], ['ac', 'Air conditioning', 'check'], ['available', 'Available', 'check'], ['rate', 'Price line (optional, for example From 60,000 naira per day)', 'text'], ['text', 'Short description', 'area'], ['features', 'Features (one per line)', 'lines'], ['image', 'Photo', 'image']] },
     amenities: { title: 'Amenities', note: 'Shown on the Amenities page. Choose a category so guests can filter, and an optional page to link to.', add: 'Add an amenity', label: 'name',
       get: function () { return S.content('amenities'); }, save: function (a) { S.saveContent('amenities', a); }, blank: function () { return { name: '', cat: 'stay', tag: '', tagOk: false, text: '', link: '' }; },
       fields: [['name', 'Name', 'text'], ['cat', 'Category', 'select', CATS], ['tag', 'Tag (for example Open 24 hours)', 'text'], ['tagOk', 'Show the tag in green', 'check'], ['text', 'Description', 'area'], ['link', 'Links to', 'select', LINKS]] },
@@ -798,6 +801,7 @@
   document.addEventListener('input', function (e) { var w = e.target.closest && e.target.closest('[data-ce]'); if (w && e.target.dataset && e.target.dataset.f) ceSync(w); });
   V.rooms = function () { return ceView('rooms'); };
   V.amenities = function () { return ceView('amenities'); };
+  V.cars = function () { return ceView('cars'); };
   V.info = function () { return ceView('info') + ceView('nearby', true) + ceView('airports', true); };
   window.__admin = { reminders: reminders, open: open };
 })();
