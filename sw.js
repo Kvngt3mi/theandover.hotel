@@ -1,6 +1,6 @@
 /* Service worker: makes the site installable and the shell available offline.
    Production adds web-push handling here (push + notificationclick events). */
-const CACHE = 'andover-shell-v40';
+const CACHE = 'andover-shell-v42';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
