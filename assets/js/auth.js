@@ -77,8 +77,8 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
   /* ---- header link ---- */
-  function refreshBtn() { var a = document.getElementById('acct'); if (!a) return; var g = Auth.current(); a.textContent = g ? g.name.split(' ')[0] : 'Sign in'; a.title = g ? 'My account' : 'Sign in or create an account'; a.setAttribute('href', g ? 'account.html' : '#');  var pb = document.getElementById('prof'); if (pb) { if (!pb.dataset.ic) pb.dataset.ic = pb.innerHTML; if (g) { var pp = g.name.trim().split(/\s+/); pb.innerHTML = '<span class="pinit">' + esc((pp[0][0] + (pp[1] ? pp[1][0] : '')).toUpperCase()) + '</span>'; pb.title = 'My profile'; } else { pb.innerHTML = pb.dataset.ic; pb.title = 'Account'; } } }
-  document.addEventListener('click', function (e) { var a = e.target.closest('#acct'); if (a && !Auth.current()) { e.preventDefault(); openAuth('in'); } });
+  function refreshBtn() { var g = Auth.current(); ['acct', 'acct2'].forEach(function (id) { var a = document.getElementById(id); if (!a) return; a.textContent = g ? g.name.split(' ')[0] : 'Sign in'; a.title = g ? 'My account' : 'Sign in or create an account'; a.setAttribute('href', g ? 'account.html' : '#'); }); var a3 = document.getElementById('acct3'); if (a3) { a3.title = g ? 'My account' : 'Sign in'; a3.setAttribute('aria-label', a3.title); a3.setAttribute('href', g ? 'account.html' : '#'); }  var pb = document.getElementById('prof'); if (pb) { if (!pb.dataset.ic) pb.dataset.ic = pb.innerHTML; if (g) { var pp = g.name.trim().split(/\s+/); pb.innerHTML = '<span class="pinit">' + esc((pp[0][0] + (pp[1] ? pp[1][0] : '')).toUpperCase()) + '</span>'; pb.title = 'My profile'; } else { pb.innerHTML = pb.dataset.ic; pb.title = 'Account'; } } }
+  document.addEventListener('click', function (e) { var a = e.target.closest('#acct, #acct2, #acct3'); if (a && !Auth.current()) { e.preventDefault(); openAuth('in'); } });
   document.addEventListener('click', function (e) { var p = e.target.closest('#prof'); if (p && !Auth.current()) { e.preventDefault(); openAuth('in'); } });
   refreshBtn();
 

@@ -49,6 +49,7 @@
     var h = $('r-hero'); if (h) { h.style.backgroundImage = st.restHeroImage ? 'linear-gradient(rgba(14,42,25,.62),rgba(14,42,25,.78)),url(' + st.restHeroImage + ')' : ''; h.style.backgroundSize = 'cover'; h.style.backgroundPosition = 'center'; h.classList.toggle('has-img', !!st.restHeroImage); }
     var c = $('closed'); if (c) { c.innerHTML = st.orderingOpen ? '' : '<div class="card" style="margin-bottom:16px;border-color:var(--danger)"><b>Ordering is paused.</b><p class="note" style="margin:6px 0 0">' + esc(st.orderingClosedMsg) + '</p></div>'; }
   }
+  var openSecs = {};
   function renderMenu() {
     var st = S.settings(), all = items(), secs = S.all('sections'), n = { Food: all.filter(function (i) { return i.group === 'Food'; }).length, Drinks: all.filter(function (i) { return i.group === 'Drinks'; }).length };
     $('tabs').innerHTML = ['Food', 'Drinks'].map(function (g) { return '<button class="' + (!q && g === grp ? 'on' : '') + '" data-grp="' + g + '">' + tr(g.toLowerCase()) + ' (' + n[g] + ')</button>'; }).join('');
@@ -56,7 +57,7 @@
     (term ? ['Food', 'Drinks'] : [grp]).forEach(function (g) {
       secs.filter(function (x) { return x.group === g; }).forEach(function (sec) {
         var rows = all.filter(function (i) { return i.group === g && i.section === sec.id && (!onlyNow || orderable(i)) && (!term || (i.name + ' ' + i.desc + ' ' + sec.name).toLowerCase().indexOf(term) > -1); });
-        if (rows.length) out += '<h2 class="serif h3" style="margin:26px 0 10px;font-size:1.6rem">' + esc(sec.name) + (term ? ' <span class="note">· ' + g + '</span>' : '') + '</h2>' + rows.map(function (i) { return itemHtml(i, st); }).join('');
+        if (rows.length) { var op = !!term || !!openSecs[sec.id]; out += '<section class="macc' + (op ? ' open' : '') + '"><h2 class="serif h3"><button type="button" class="macc-h" data-sec="' + esc(sec.id) + '" aria-expanded="' + op + '"><span>' + esc(sec.name) + (term ? ' <span class="note">· ' + g + '</span>' : '') + ' <small class="note">(' + rows.length + ')</small></span><svg class="macc-c" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h2><div class="macc-b"><div>' + rows.map(function (i) { return itemHtml(i, st); }).join('') + '</div></div></section>'; }
       });
     });
     $('menu').innerHTML = out || '<p class="note">' + (term ? tr('nothing', { q: esc(q) }) : onlyNow ? tr('nothing', { q: tr('availNow') }) : 'No items yet.') + '</p>';
@@ -92,6 +93,7 @@
   var setCart = function (on) { $('cart').classList.toggle('open', on); document.documentElement.classList.toggle('lock', on); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setCart(false); });
   document.addEventListener('click', function (e) {
+    var hd = e.target.closest('.macc-h'); if (hd) { var s = hd.closest('.macc'), on = !s.classList.contains('open'); s.classList.toggle('open', on); hd.setAttribute('aria-expanded', on); if (q.trim()) return; openSecs[hd.dataset.sec] = on; return; }
     var t; if (e.target.id === 'cart') return setCart(false); if ((t = e.target.closest('[data-grp]'))) { grp = t.dataset.grp; q = ''; var qi = $('q'); if (qi) qi.value = ''; renderMenu(); }
     if ((t = e.target.closest('[data-add]'))) { var ai = S.get('menu', t.dataset.add); if (ai && !orderable(ai)) { window.toast(tr('backAt', { t: hm12(ai.from) })); return; } cart[t.dataset.add] = (cart[t.dataset.add] || 0) + 1; renderCart(); window.toast(tr('added')); if (t.closest('#cart')) setCart(true); }
     if ((t = e.target.closest('[data-dec]'))) { var k = t.dataset.dec; cart[k] = (cart[k] || 1) - 1; if (cart[k] <= 0) delete cart[k]; renderCart(); }

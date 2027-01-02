@@ -34,6 +34,7 @@ window.ANDOVER.content = {
     { name: 'Swimming pool', cat: 'well', tag: 'Complimentary for guests', tagOk: true, text: 'Relax by the pool, with the pool bar close by.', link: '' },
     { name: 'Gym', cat: 'well', tag: 'Open 24 hours', tagOk: true, text: 'Complimentary for room guests. Membership for the community.', link: 'gym.html' },
     { name: 'Spa and salon', cat: 'well', tag: 'By appointment', tagOk: false, text: 'Massage, facials, nails, hair and packages.', link: 'spa.html' },
+    { name: 'Car hire', cat: 'go', tag: '', tagOk: false, text: 'See the cars available and enquire with reception.', link: 'cars.html' },
     { name: 'Airport shuttle', cat: 'go', tag: 'Complimentary with reservation', tagOk: true, text: 'Collected from the airport, about 10 km away, at no charge.', link: '' },
     { name: 'Event hall and meeting rooms', cat: 'biz', tag: 'On enquiry', tagOk: false, text: 'Weddings, conferences and corporate meetings.', link: 'events.html' },
     { name: 'Wi-Fi', cat: 'stay', tag: 'To be confirmed', tagOk: false, text: 'Details to be confirmed by the hotel.', link: '' },
@@ -42,6 +43,12 @@ window.ANDOVER.content = {
   halls: [
     { name: 'Event hall', capacity: '', text: 'For weddings, conferences and larger celebrations.', equipment: '', image: '' },
     { name: 'Meeting rooms', capacity: '', text: 'For boardroom sessions, interviews and small workshops.', equipment: '', image: '' }
+  ],
+  cars: [
+    { name: 'Executive Saloon', type: 'Saloon', seats: 4, bags: 3, gearbox: 'Automatic', ac: true, available: true, rate: '', text: 'A comfortable, air-conditioned saloon for airport transfers, business meetings and city trips.', features: ['Air conditioning', 'Leather seats', 'Phone charging'], image: '' },
+    { name: 'Family SUV', type: 'SUV', seats: 6, bags: 4, gearbox: 'Automatic', ac: true, available: true, rate: '', text: 'Extra space for families and groups, with room for luggage and a smooth ride on longer journeys.', features: ['Air conditioning', 'Spacious boot', 'Phone charging'], image: '' },
+    { name: 'Luxury SUV', type: 'Luxury', seats: 5, bags: 4, gearbox: 'Automatic', ac: true, available: true, rate: '', text: 'Our premium choice for weddings, VIP guests and special occasions.', features: ['Air conditioning', 'Leather seats', 'Tinted windows'], image: '' },
+    { name: 'Passenger Van', type: 'Van', seats: 14, bags: 8, gearbox: 'Manual', ac: true, available: true, rate: '', text: 'For larger groups, event guests and team travel.', features: ['Air conditioning', 'Large luggage space'], image: '' }
   ],
   gymEquipment: [
     { name: 'Cardio machines', text: 'Details to be confirmed.' },

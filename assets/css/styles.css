@@ -721,3 +721,75 @@ header.top .tools:has(.burger.open) #th.themebtn{opacity:1;visibility:visible;po
 /* Profile button and menu button share one glass look (phone header) */
 header.top .tools button.burger,header.top a.prof{background-color:var(--g-fill);color:var(--fg);border:1px solid var(--g-rim);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:0 10px 24px -14px rgba(14,42,25,.45),inset 0 1px 0 var(--g-edge),inset 0 0 18px var(--g-inner)}
 header.top .tools button.burger:hover,header.top a.prof:hover{background-color:var(--g-fill2)}
+
+/* Phone and tablet menu: Sign in button replaces the old Search and Text size buttons */
+.mtools a.ic{flex:1 1 140px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--fg);padding:8px 12px;font:inherit;font-size:.9rem;border-radius:12px}
+@media(max-width:1340px){.links a#acct{display:none}}
+
+/* Spa booking list */
+.sact{display:flex;align-items:center;gap:8px}
+.ssel{min-height:34px;padding:4px 10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;font-size:.82rem}
+.sbook{cursor:pointer;font-family:inherit;color:var(--fg)}
+.sc-lines{margin:8px 0}
+.sc-line{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sc-n small{display:block;color:var(--muted);font-size:.8rem}
+.sc-q{display:flex;align-items:center;gap:8px}.sc-q button,.sc-x{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font-size:1rem;line-height:1}
+.sc-x{border:0;font-size:1.3rem;color:var(--muted)}
+.sc-p{white-space:nowrap;font-weight:500}
+.sc-tot{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;font-size:1.1rem}
+.sc-f{display:block;margin:10px 0;font-size:.85rem;color:var(--muted)}.sc-f input{display:block;width:100%;margin-top:4px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--fg);font:inherit}
+@media(max-width:520px){.sact{grid-column:1 / -1;justify-content:flex-end}.srow .sbook{grid-column:auto}.sc-line{grid-template-columns:minmax(0,1fr) auto auto}.sc-q{grid-column:1}.sc-p{grid-column:2}.sc-x{grid-column:3;grid-row:1}}
+
+/* Car hire */
+.carok{color:var(--accent)}.carno{color:var(--muted)}
+.carfeat{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:.88rem}.carfeat li::before{content:"\2713";margin-right:6px;color:var(--accent)}
+/* Keep the longer menu on one row on laptop screens */
+@media(min-width:1441px) and (max-width:1700px){.links{gap:14px}.links a{font-size:.78rem;letter-spacing:.06em}}
+@media(min-width:1341px) and (max-width:1440px){.links{gap:9px}.links a{font-size:.74rem;letter-spacing:.03em}header.top .tools{gap:6px}}
+.tools>*:not(select){flex:none}.tools .btn{white-space:nowrap}.tools #lang{width:68px;min-width:0}
+
+.tools #acct3{display:none}
+@media(min-width:1341px){.links a#acct{display:none}.tools #acct3{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;text-decoration:none;color:var(--fg)}}
+
+/* Restaurant menu: collapsible categories, closed by default */
+.macc{margin:10px 0;padding:0}
+.macc>h2{margin:0;font-size:1.6rem}
+.macc-h{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:14px 4px;font-family:inherit;font-size:1.6rem;line-height:1.2;border-bottom:1px solid var(--line)}
+.macc-h:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.macc-h small{font-size:.9rem;font-family:'Inter',system-ui,sans-serif}
+.macc-c{flex:none;transition:transform .35s ease;color:var(--accent)}
+.macc.open .macc-c{transform:rotate(180deg)}
+.macc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.macc-b>div{overflow:hidden;min-height:0}
+.macc.open .macc-b{grid-template-rows:1fr}
+@media(prefers-reduced-motion:reduce){.macc-b,.macc-c{transition:none}}
+
+/* Phone and tablet menu list: same style as the design (sentence case, divider lines, green bar on the current page) */
+@media(max-width:1340px){
+.links{gap:0!important;align-items:stretch!important}
+.links>a:not(.btn){display:block;width:100%;box-sizing:border-box;text-transform:none;letter-spacing:0;font-size:1.06rem;font-weight:300;padding:14px 0 14px 12px;border-bottom:1px solid var(--line)!important;border-left:3px solid transparent;border-radius:0;white-space:normal}
+.links>a:not(.btn)::before,.links>a:not(.btn)::after{display:none!important;content:none!important}
+.links>a.on:not(.btn){border-left-color:var(--accent);color:var(--fg)}
+.links>a:not(.btn):hover{border-left-color:var(--accent)}
+}
+
+/* Home: reservation strip, split feature sections, amenities grid (as in the design) */
+.rsv-strip{padding-top:0}.rsv-strip .card{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:22px}
+.rsv-head h2{margin:0 0 4px}
+.rsv-form{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}.rsv-form>div{flex:1 1 170px}.rsv-form .rsv-g{flex:0 1 110px}.rsv-form .rsv-r{flex:1 1 220px}.rsv-form label{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.rsv-form input,.rsv-form select{width:100%;box-sizing:border-box;min-height:46px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--glass,transparent);color:var(--fg);font:inherit}
+.split{display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,72px);align-items:center}.split>*{flex:1 1 420px;min-width:0}.split.rev{flex-direction:row-reverse}
+.stxt{display:flex;flex-direction:column;gap:18px}.stxt h2{margin:0}.stxt .actions{margin-top:6px}
+.xcar{position:relative;height:clamp(380px,50vw,620px);overflow:hidden;border-radius:22px;border:1px solid var(--g-edge,rgba(255,255,255,.2));box-shadow:0 14px 40px rgba(0,0,0,.22);background:#0b1d14}
+.xcar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.xcar img:first-child{opacity:1}
+.xcar[style*="--n:2"] img{animation:xm2 10s infinite;animation-delay:calc(var(--i)*5s - 0s)}
+.xcar[style*="--n:4"] img{animation:xm4 20s infinite;animation-delay:calc(var(--i)*5s)}
+.xcar[style*="--n:5"] img{animation:xm5 25s infinite;animation-delay:calc(var(--i)*5s)}
+.xcar[style*="--n:1"] img{animation:none;opacity:1}
+@keyframes xm2{0%{opacity:0}8%,50%{opacity:1}58%,100%{opacity:0}}
+@keyframes xm4{0%{opacity:0}5%,25%{opacity:1}30%,100%{opacity:0}}
+@keyframes xm5{0%{opacity:0}4%,20%{opacity:1}24%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.xcar img{animation:none!important}.xcar img:not(:first-child){display:none}}
+.am-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}.am-grid .card{padding:22px}.am-grid h3{margin:0 0 6px;font-size:1.3rem}.am-grid .note{margin:0}
+@media(max-width:980px){.am-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.am-grid{grid-template-columns:1fr}.split.rev{flex-direction:row-reverse}}

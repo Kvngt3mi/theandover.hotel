@@ -150,6 +150,25 @@
       return '<div class="card">' + (h.image ? '<img class="rimg" src="' + h.image + '" alt="' + esc(h.name) + '" loading="lazy" decoding="async">' : '<div class="ph">' + esc(h.name) + ' photo to come</div>') + '<h2 class="h3" style="margin-top:14px">' + esc(h.name) + '</h2><p class="lead">' + esc(h.text || '') + '</p>' +
         '<p class="note">' + (h.capacity ? 'Capacity: ' + esc(h.capacity) : 'Capacity to be confirmed.') + (h.equipment ? ' Equipment: ' + esc(h.equipment) + '.' : '') + '</p></div>';
     }).join('');
+    if ((el = $('#hs-room'))) { var cur = el.value; el.innerHTML = '<option value="">Any category</option>' + S.all('rooms').map(function (r) { return '<option value="' + r.id + '">' + esc(r.name) + '</option>'; }).join(''); el.value = cur; }
+    if ((el = $('#hs-form')) && !el._wired) {
+      el._wired = true; var td = S.today(); $('#hs-in').min = td; $('#hs-out').min = td;
+      $('#hs-in').addEventListener('change', function () { if (this.value) { $('#hs-out').min = this.value; if ($('#hs-out').value && $('#hs-out').value < this.value) $('#hs-out').value = ''; } });
+      el.addEventListener('submit', function (e) { e.preventDefault(); window.openReservation && window.openReservation({ room: $('#hs-room').value || undefined, arrive: $('#hs-in').value, depart: $('#hs-out').value, adults: $('#hs-g').value }); });
+    }
+    if ((el = $('#wa-cars'))) el.href = 'https://wa.me/' + (window.ANDOVER.whatsapp || {}).reception + '?text=' + encodeURIComponent('Hello, I would like to enquire about car hire.');
+    if ((el = $('#cars-list'))) {
+      var wn = (window.ANDOVER.whatsapp || {}).reception, cars = S.content('cars').filter(function (c) { return !c.hidden; });
+      el.innerHTML = cars.length ? cars.map(function (c) {
+        var ph = c.image ? '<img class="rimg" src="' + c.image + '" alt="' + esc(c.name) + '" loading="lazy" decoding="async">' : '<div class="ph">' + esc(c.name) + ' photo to come</div>';
+        var meta = [c.seats ? c.seats + ' seats' : '', c.bags ? c.bags + ' bags' : '', c.gearbox || '', c.ac ? 'Air conditioning' : ''].filter(Boolean).map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('');
+        var msg = 'Hello, I would like to enquire about car hire: ' + c.name + '.';
+        return '<article class="card room-card reveal">' + ph + '<div class="eyebrow" style="margin-top:14px">' + esc(c.type || 'Car') + ' &middot; <span class="' + (c.available === false ? 'carno' : 'carok') + '">' + (c.available === false ? 'Currently unavailable' : 'Available') + '</span></div><h2 class="h3">' + esc(c.name) + '</h2><p class="lead">' + esc(c.text || '') + '</p>' +
+          '<div class="meta">' + meta + (c.rate ? '<span>' + esc(c.rate) + '</span>' : '') + '</div>' +
+          ((c.features || []).length ? '<ul class="carfeat">' + c.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : '') +
+          '<div class="actions"><a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/' + wn + '?text=' + encodeURIComponent(msg) + '">Enquire on WhatsApp</a><a class="btn ghost sm" href="tel:' + window.ANDOVER.phones[0].replace(/\s/g, '') + '">Call reception</a></div></article>';
+      }).join('') : '<div class="card"><p class="lead">Our car list is being updated. Please contact reception to ask about car hire.</p></div>';
+    }
     if ((el = $('#gym-eq'))) el.innerHTML = S.content('gymEquipment').map(function (g) { return '<div class="card"><h2 class="h3">' + esc(g.name) + '</h2><p class="lead">' + esc(g.text || '') + '</p></div>'; }).join('');
     if ((el = $('#c-facts'))) el.innerHTML = S.content('info').map(function (f) { return '<div class="crow"><span class="note">' + esc(f.label) + '</span><span>' + esc(f.text) + '</span></div>'; }).join('');
   }

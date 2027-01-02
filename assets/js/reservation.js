@@ -83,6 +83,8 @@
       }
       save(null);
     };
+    var pf = function (n, v) { var f = body.querySelector('[name=' + n + ']'); if (f && v) { f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true })); } };
+    pf('arrive', opts.arrive); pf('depart', opts.depart); pf('adults', opts.adults);
     m.classList.add('open'); document.body.style.overflow = 'hidden';
   }
   window.openReservation = open;

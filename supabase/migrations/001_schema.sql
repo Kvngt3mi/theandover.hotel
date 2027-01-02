@@ -220,7 +220,7 @@ begin
     when k = 'spacats'                then r = 'spa'
     when k = 'content.gymEquipment'   then r = 'gym'
     when k = 'content.halls'          then r = 'events'
-    when k in ('content.info','content.amenities') then r = 'reception'
+    when k in ('content.info','content.amenities','content.cars') then r = 'reception'
     else false
   end;
 end $$;
