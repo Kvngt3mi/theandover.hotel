@@ -797,3 +797,18 @@ header.top .tools button.burger:hover,header.top a.prof:hover{background-color:v
 @media(max-width:1340px){:root{--navh:80px}}
 @media(min-width:1341px){.links a{font-size:.7rem;letter-spacing:.07em}.links{gap:20px}}
 @media(min-width:1341px) and (max-width:1440px){.links{gap:15px}}
+
+/* Desktop header sized to the approved design (scales with the screen width) */
+@media(min-width:1341px){
+:root{--navh:clamp(92px,7.4vw,142px)}
+header.top .wrap{max-width:1500px}
+header.top .brand{font-size:clamp(1.5rem,1.77vw,2.1rem);gap:clamp(11px,.9vw,18px)}
+header.top .brand small{font-size:clamp(.6rem,.72vw,.88rem);font-weight:600}
+header.top .mark{width:clamp(56px,5.26vw,101px);height:clamp(56px,5.26vw,101px)}
+header.top .mark.seasonal{width:clamp(70px,6.6vw,127px);height:clamp(70px,6.6vw,127px);margin:-8px}
+.links a{font-size:.66rem;font-weight:500;letter-spacing:.07em}
+header.top .tools{gap:8px}
+header.top .tools button.ic:not(.burger),header.top .tools a.ic,header.top .tools #acct3{width:32px;height:32px;min-height:0;padding:0;display:inline-grid;place-items:center}
+header.top .tools select{height:32px;min-height:0;padding:0 8px;font-size:.62rem;width:64px}
+header.top .tools .btn{height:32px;min-height:0;padding:0 16px;font-size:.6rem}
+}
